@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebMonitor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>WebMonitor</h1>
+        <button id="add-site">Aggiungi sito</button>
+    </header>
+
+    <main>
+        <h2>Dashboard</h2>
+
+        <div class="stats">
+            <div class="card">
+                <h3>Siti monitorati</h3>
+                <p id="total">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Online</h3>
+                <p id="online">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Errori</h3>
+                <p id="errors">0</p>
+                <button id="clear-errors">Cancella errori</button>
+            </div>
+        </div>
+
+        <h2>I miei siti</h2>
+        <div id="sites"></div>
+    </main>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
