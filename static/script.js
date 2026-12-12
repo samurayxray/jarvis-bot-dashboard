@@ -4,6 +4,7 @@ const byId = (id) => document.getElementById(id);
 const modal = byId("modal");
 const MAX_SITES = 20;
 const results = new Map();
+const storageKey = (name) => window.webMonitorDemo ? `webmonitor-demo:${name}` : name;
 let sites = [];
 let errorLog = [];
 let checking = false;
@@ -22,7 +23,7 @@ function normalizeUrl(value) {
 
 function loadSavedData() {
     try {
-        const saved = JSON.parse(localStorage.getItem("sites") || "[]");
+        const saved = JSON.parse(localStorage.getItem(storageKey("sites")) || JSON.stringify(window.webMonitorDemo?.initialSites || []));
         if (!Array.isArray(saved)) throw new Error("Lista non valida");
         // Compatibilita' con gli indirizzi salvati dalla prima versione.
         for (const entry of saved.slice(0, MAX_SITES)) {
@@ -33,7 +34,7 @@ function loadSavedData() {
                 }
             } catch { /* Ignora soltanto le voci non valide. */ }
         }
-        const savedLog = JSON.parse(localStorage.getItem("monitor-errors") || "[]");
+        const savedLog = JSON.parse(localStorage.getItem(storageKey("monitor-errors")) || "[]");
         if (Array.isArray(savedLog)) {
             errorLog = savedLog.filter((item) => item && typeof item.url === "string" && typeof item.message === "string" && Number.isFinite(item.time)).slice(0, 50);
         }
@@ -44,8 +45,8 @@ function loadSavedData() {
 
 function saveData() {
     try {
-        localStorage.setItem("sites", JSON.stringify(sites));
-        localStorage.setItem("monitor-errors", JSON.stringify(errorLog));
+        localStorage.setItem(storageKey("sites"), JSON.stringify(sites));
+        localStorage.setItem(storageKey("monitor-errors"), JSON.stringify(errorLog));
     } catch {
         byId("notice").textContent = "Salvataggio nel browser non disponibile: le modifiche dureranno fino alla chiusura della pagina.";
     }
@@ -98,6 +99,7 @@ function renderErrors() {
 }
 
 async function api(path, options = {}) {
+    if (window.webMonitorDemo) return window.webMonitorDemo.request(path, options);
     const response = await fetch(path, { ...options, signal: AbortSignal.timeout(60000), cache: "no-store" });
     if (!response.ok) {
         const data = await response.json().catch(() => ({}));

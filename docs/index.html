@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebMonitor · Interactive demo</title>
+    <link rel="icon" href="./static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./static/style.css">
+    <script src="./static/demo.js" defer></script>
+    <script src="./static/script.js" defer></script>
+</head>
+<body>
+    <header>
+        <div><h1>WebMonitor</h1><p>Jarvis · dashboard del server</p></div>
+        <div class="actions">
+            <button id="refresh" class="secondary">Aggiorna ora</button>
+            <button id="add-site">Aggiungi sito o bot</button>
+        </div>
+    </header>
+    <aside class="demo-banner" aria-label="Demo information">
+        <div><strong>Interactive demo</strong><p>All metrics and service checks use sample data. No live server is connected. Added URLs are simulated too.</p></div>
+        <div class="actions"><button id="demo-outage" class="secondary" aria-pressed="false">Simula guasto</button><button id="demo-reset" class="secondary">Reimposta demo</button></div>
+    </aside>
+    <main>
+        <p id="notice" role="status" aria-live="polite"></p>
+        <section aria-labelledby="server-heading">
+            <h2 id="server-heading">Server <span id="hostname"></span></h2>
+            <p id="server-info" class="muted">Caricamento delle risorse del server…</p>
+            <p id="metrics-error" class="error" role="status"></p>
+            <div class="resources">
+                <article class="card"><h3>CPU</h3><p id="cpu">—</p><progress id="cpu-bar" max="100" value="0" aria-label="Utilizzo CPU"></progress></article>
+                <article class="card"><h3>RAM</h3><p id="ram">—</p><progress id="ram-bar" max="100" value="0" aria-label="Utilizzo RAM"></progress><small id="ram-detail"></small></article>
+                <article class="card"><h3>Disco</h3><p id="disk">—</p><progress id="disk-bar" max="100" value="0" aria-label="Utilizzo disco"></progress><small id="disk-detail"></small></article>
+                <article class="card"><h3>GPU NVIDIA</h3><div id="gpu" class="muted">In attesa dei dati…</div></article>
+            </div>
+        </section>
+
+        <section aria-labelledby="jarvis-heading">
+            <h2 id="jarvis-heading">Servizi di Jarvis</h2>
+            <p class="muted">Example services with simulated responses. Try the outage button to see how the dashboard handles errors.</p>
+            <p id="services-error" class="error" role="status"></p>
+            <div id="server-services" class="site-list"></div>
+            <details>
+                <summary>Porte in ascolto rilevate sul server</summary>
+                <p class="muted">Una porta in ascolto indica un servizio avviato; il controllo HTTP verifica anche la risposta del sito.</p>
+                <div class="table-scroll"><table>
+                    <thead><tr><th>Processo</th><th>Indirizzo</th><th>Porta</th><th>PID</th></tr></thead>
+                    <tbody id="listeners"></tbody>
+                </table></div>
+            </details>
+        </section>
+
+        <section aria-labelledby="sites-heading">
+            <div class="stats">
+                <article class="card"><h3>Indirizzi aggiunti</h3><p id="total">0</p></article>
+                <article class="card"><h3>Online</h3><p id="online">0</p></article>
+                <article class="card"><h3>Errori registrati</h3><p id="errors">0</p><button id="clear-errors" class="secondary">Cancella cronologia</button></article>
+            </div>
+            <h2 id="sites-heading">I miei siti e bot</h2>
+            <p class="muted">Add or remove addresses to try the controls. All checks on this public demo are simulated.</p>
+            <p id="checks-error" class="error" role="status"></p>
+            <p id="last-check" class="muted">Nessun controllo eseguito.</p>
+            <div id="sites" class="site-list"></div>
+        </section>
+        <section aria-labelledby="errors-heading">
+            <h2 id="errors-heading">Ultimi errori degli indirizzi aggiunti</h2>
+            <p class="muted">Si registra un evento quando un servizio passa in errore. Ultimi 50 eventi salvati in questo browser.</p>
+            <ul id="error-log" class="error-log"></ul>
+        </section>
+    </main>
+
+    <dialog id="modal" aria-labelledby="modal-title">
+        <form id="site-form" novalidate>
+            <h2 id="modal-title">Aggiungi sito o bot</h2>
+            <label for="site-name">Nome (facoltativo)</label>
+            <input id="site-name" maxlength="80" placeholder="Sito Jarvis">
+            <label for="site-kind">Tipo</label>
+            <select id="site-kind"><option value="site">Sito</option><option value="bot">Bot (endpoint HTTP)</option></select>
+            <label for="site-url">Indirizzo HTTP o HTTPS</label>
+            <input type="url" id="site-url" placeholder="http://127.0.0.1:8000/health" maxlength="2048" aria-describedby="url-error" required>
+            <p id="url-error" class="error" role="alert"></p>
+            <div class="modal-buttons">
+                <button type="button" id="cancel-site" class="secondary">Annulla</button>
+                <button type="submit" id="confirm-site">Aggiungi</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>
+<!-- made by me xray-1 aka samuray_xray -->
