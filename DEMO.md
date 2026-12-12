@@ -1,5 +1,7 @@
 # Public demo
 
+Live URL: https://samurayxray.github.io/jarvis-bot-dashboard/
+
 The public demo uses sample metrics, websites, and bot processes. It never
 connects to a real server or checks the addresses entered by visitors.
 Visitors can add or remove addresses, view errors, simulate an outage, and reset
@@ -19,6 +21,6 @@ The output is in `docs/`. To preview it:
 
 Open http://127.0.0.1:8080. The Python backend is only needed for real monitoring.
 
-For GitHub Pages, publish `main` and the `/docs` folder in the repository's
-Settings → Pages. Commit and push the generated files first. The demo URL will
-be shown there after deployment succeeds.
+GitHub Pages is configured to publish `main` and the `/docs` folder.
+After changing the interface or demo data, rebuild the demo, commit the generated
+files, and push to `main` to update the public version.

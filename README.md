@@ -1,5 +1,8 @@
 # WebMonitor / Jarvis — simple guide
 
+[Try the interactive demo](https://samurayxray.github.io/jarvis-bot-dashboard/)
+— sample data only. The public demo does not connect to a real server.
+
 Run the dashboard **on the server **. You can then
 open the page from your PC: you will see your PC's data.
 
